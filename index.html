@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTO-GEO — автозапчасти в Москве | 20+ лет на рынке</title>
+  <meta name="description" content="Интернет-магазин автозапчастей AUTO-GEO в Москве: оригиналы и аналоги, аккумуляторы, масла, шины, тормозные системы. Самовывоз на ул. Красных Зорь, 21. Работаем с юрлицами (НДС 5%).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Sticky Two-Tier Header -->
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="container top-bar__inner">
+        <div class="top-bar__left">
+          <svg class="icon icon--sm text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Москва, ул. Красных Зорь, 21 &bull; Ежедневно 09:00–22:00</span>
+        </div>
+        <div class="top-bar__right">
+          <a href="#about" class="top-bar__link" data-nav="about" data-focus="b2b">Юрлицам (НДС 5%)</a>
+          <a href="#about" class="top-bar__link" data-nav="about" data-focus="discount">Дисконтная карта</a>
+          <a href="tel:+74951650552" class="top-bar__phone">+7 (495) 165-05-52</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-header">
+      <div class="container main-header__inner">
+        <a href="#home" class="brand" data-nav="home" aria-label="AUTO-GEO — На главную">
+          <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3L27.2583 9.5V22.5L16 29L4.74167 22.5V9.5L16 3Z" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="4.5" stroke="#0F766E" stroke-width="2.2"/>
+            <path d="M16 11.5V3M20 18.2L27.2 22.5M12 18.2L4.8 22.5" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="brand__name">AUTO-GEO</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация">
+          <a href="#home" class="main-nav__link is-active" data-nav="home">Главная</a>
+          <a href="#catalog" class="main-nav__link" data-nav="catalog" data-cat="all">Каталог</a>
+          <a href="#catalog" class="main-nav__link" data-nav="catalog" data-cat="batteries">Аккумуляторы</a>
+          <a href="#catalog" class="main-nav__link" data-nav="catalog" data-cat="oils">Масла и ГСМ</a>
+          <a href="#about" class="main-nav__link" data-nav="about" data-focus="pickup">Самовывоз</a>
+          <a href="#about" class="main-nav__link" data-nav="about">О компании</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="header-search-btn" aria-label="Поиск по каталогу" title="Поиск по каталогу">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+          <button type="button" class="cart-btn" id="open-cart-btn" aria-label="Открыть корзину">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span>Корзина (<span id="cart-count">0</span>)</span>
+          </button>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Меню">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav__inner">
+        <a href="#home" class="mobile-nav__link" data-nav="home">Главная</a>
+        <a href="#catalog" class="mobile-nav__link" data-nav="catalog" data-cat="all">Весь каталог</a>
+        <a href="#catalog" class="mobile-nav__link" data-nav="catalog" data-cat="batteries">Аккумуляторы</a>
+        <a href="#catalog" class="mobile-nav__link" data-nav="catalog" data-cat="oils">Масла и ГСМ</a>
+        <a href="#about" class="mobile-nav__link" data-nav="about" data-focus="pickup">Самовывоз</a>
+        <a href="#about" class="mobile-nav__link" data-nav="about">О компании и B2B</a>
+        <div class="mobile-nav__meta">
+          <a href="tel:+74951650552" class="mobile-nav__phone">+7 (495) 165-05-52</a>
+          <span>ул. Красных Зорь, д. 21 &bull; 09:00–22:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: HOMEPAGE -->
+    <section class="page-view is-active" id="view-home" aria-labelledby="home-h1">
+      <div class="container">
+        <!-- Editorial Hero -->
+        <div class="hero-grid">
+          <div class="hero-card hero-card--content">
+            <h1 id="home-h1" class="hero-title">Автозапчасти в Москве.<br>20+ лет на рынке</h1>
+            <p class="hero-subtitle">Оригиналы и проверенные аналоги в наличии &bull; Бесплатный самовывоз сегодня</p>
+
+            <div class="search-widget">
+              <form class="search-form" id="hero-search-form">
+                <input type="text" class="input search-form__input" id="hero-search-input" placeholder="Поиск по названию, бренду или артикулу (например: VARTA, 115D31R)..." autocomplete="off">
+                <button type="submit" class="btn btn--primary">Найти</button>
+              </form>
+              <div class="search-assist">
+                <span class="search-assist__hint">Нужна помощь с выбором оригинала или аналога?</span>
+                <button type="button" class="btn btn--outline-teal btn--sm" data-modal="consult">Подобрать со специалистом</button>
+              </div>
+            </div>
+
+            <ul class="trust-row">
+              <li>
+                <svg class="icon icon--sm text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="1" y="3" width="15" height="13" rx="2"/>
+                  <path d="M16 8h4l3 3v5h-7V8z"/>
+                  <circle cx="5.5" cy="18.5" r="2.5"/>
+                  <circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+                <span>Самовывоз за 15 мин</span>
+              </li>
+              <li>
+                <svg class="icon icon--sm text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>НДС 5% для юрлиц</span>
+              </li>
+              <li>
+                <svg class="icon icon--sm text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"/>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                </svg>
+                <span>Возврат 14 дней</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-card hero-card--media">
+            <img src="./assets/hero-parts.jpg" alt="Автозапчасти в наличии: тормозной диск, аккумулятор и моторное масло" class="hero-media__img">
+          </div>
+        </div>
+
+        <!-- Category Strip -->
+        <section class="section-block" aria-labelledby="cat-heading">
+          <div class="section-head">
+            <h2 id="cat-heading" class="section-title">Популярные категории</h2>
+            <a href="#catalog" class="section-link" data-nav="catalog" data-cat="all">Все 18 категорий &rarr;</a>
+          </div>
+          <div class="category-strip">
+            <button type="button" class="category-tile" data-open-cat="batteries">
+              <div class="category-tile__img-wrap">
+                <img src="./assets/prod-battery.jpg" alt="Аккумуляторы" loading="lazy">
+              </div>
+              <span class="category-tile__name">Аккумуляторы</span>
+            </button>
+            <button type="button" class="category-tile" data-open-cat="tires">
+              <div class="category-tile__img-wrap">
+                <img src="./assets/prod-tire.jpg" alt="Шины и диски" loading="lazy">
+              </div>
+              <span class="category-tile__name">Шины и диски</span>
+            </button>
+            <button type="button" class="category-tile" data-open-cat="oils">
+              <div class="category-tile__img-wrap">
+                <img src="./assets/prod-oil.jpg" alt="Масла и ГСМ" loading="lazy">
+              </div>
+              <span class="category-tile__name">Масла и ГСМ</span>
+            </button>
+            <button type="button" class="category-tile" data-open-cat="brakes">
+              <div class="category-tile__img-wrap">
+                <img src="./assets/prod-brakes.jpg" alt="Тормозная система" loading="lazy">
+              </div>
+              <span class="category-tile__name">Тормозная система</span>
+            </button>
+            <button type="button" class="category-tile" data-open-cat="filters">
+              <div class="category-tile__img-wrap">
+                <img src="./assets/prod-filter.jpg" alt="Фильтры и свечи" loading="lazy">
+              </div>
+              <span class="category-tile__name">Фильтры и свечи</span>
+            </button>
+            <button type="button" class="category-tile" data-open-cat="all">
+              <div class="category-tile__img-wrap">
+                <img src="./assets/hero-parts.jpg" alt="Запчасти для иномарок" loading="lazy">
+              </div>
+              <span class="category-tile__name">Запчасти для иномарок</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="section-block" aria-labelledby="featured-heading">
+          <div class="section-head">
+            <h2 id="featured-heading" class="section-title">В наличии на ул. Красных Зорь, 21</h2>
+            <a href="#catalog" class="section-link" data-nav="catalog" data-cat="all">Перейти в каталог &rarr;</a>
+          </div>
+          <div class="product-grid product-grid--4" id="home-products"></div>
+        </section>
+
+        <!-- Compact Callout Banner -->
+        <section class="callout-banner">
+          <div class="callout-banner__text">
+            <h3>Не нашли нужный артикул или закупаете для автопарка?</h3>
+            <p>Подберём оригинал или надёжный аналог из наличия или под заказ за 10 минут. Для юридических лиц — безналичный расчёт с НДС 5% и скидка 7%.</p>
+          </div>
+          <div class="callout-banner__actions">
+            <button type="button" class="btn btn--outline" data-modal="consult">Подобрать со специалистом</button>
+            <button type="button" class="btn btn--teal" data-modal="b2b">Счёт для юрлица</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CATALOG -->
+    <section class="page-view" id="view-catalog" aria-labelledby="catalog-h1">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="#home" data-nav="home">Главная</a>
+          <span>/</span>
+          <a href="#catalog" data-nav="catalog" data-cat="all">Каталог</a>
+          <span>/</span>
+          <span id="catalog-crumb">Все товары</span>
+        </nav>
+
+        <div class="catalog-top">
+          <div class="catalog-top__title-wrap">
+            <h1 id="catalog-h1" class="page-title">Каталог автозапчастей</h1>
+            <span class="item-count" id="catalog-count">12 товаров</span>
+          </div>
+          <div class="catalog-top__controls">
+            <button type="button" class="btn btn--outline mobile-filter-btn" id="mobile-filter-toggle">Фильтры</button>
+            <div class="sort-tabs" role="group" aria-label="Сортировка">
+              <button type="button" class="sort-tab is-active" data-sort="popular">По популярности</button>
+              <button type="button" class="sort-tab" data-sort="price_asc">Сначала дешевле</button>
+              <button type="button" class="sort-tab" data-sort="price_desc">Сначала дороже</button>
+              <button type="button" class="sort-tab" data-sort="instock">В наличии сегодня</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Sidebar Filters -->
+          <aside class="filter-sidebar" id="filter-sidebar" aria-label="Фильтры товаров">
+            <div class="filter-group">
+              <div class="filter-group__head">
+                <span class="filter-group__title">Категория</span>
+              </div>
+              <div class="filter-pills" id="filter-categories">
+                <button type="button" class="filter-pill is-active" data-cat="all">Все категории</button>
+                <button type="button" class="filter-pill" data-cat="batteries">Аккумуляторы</button>
+                <button type="button" class="filter-pill" data-cat="oils">Масла и ГСМ</button>
+                <button type="button" class="filter-pill" data-cat="brakes">Тормозная система</button>
+                <button type="button" class="filter-pill" data-cat="tires">Шины и диски</button>
+                <button type="button" class="filter-pill" data-cat="filters">Фильтры и лампы</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group__head">
+                <span class="filter-group__title">Цена, ₽</span>
+              </div>
+              <div class="price-inputs">
+                <input type="number" class="input input--sm" id="filter-price-min" placeholder="от 500" min="0">
+                <input type="number" class="input input--sm" id="filter-price-max" placeholder="до 25 000" min="0">
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group__head">
+                <span class="filter-group__title">Производитель</span>
+              </div>
+              <div class="checkbox-list" id="filter-brands"></div>
+            </div>
+
+            <div class="filter-group" id="battery-specs-group">
+              <div class="filter-group__head">
+                <span class="filter-group__title">Ёмкость АКБ, Ач</span>
+              </div>
+              <div class="checkbox-list">
+                <label class="checkbox-item"><input type="checkbox" value="60" class="cap-check"> <span>60 Ач</span></label>
+                <label class="checkbox-item"><input type="checkbox" value="65" class="cap-check"> <span>65 Ач</span></label>
+                <label class="checkbox-item"><input type="checkbox" value="75" class="cap-check"> <span>75 Ач</span></label>
+                <label class="checkbox-item"><input type="checkbox" value="95" class="cap-check"> <span>95 Ач</span></label>
+              </div>
+            </div>
+
+            <div class="filter-group" id="battery-polarity-group">
+              <div class="filter-group__head">
+                <span class="filter-group__title">Полярность</span>
+              </div>
+              <div class="checkbox-list">
+                <label class="checkbox-item"><input type="checkbox" value="Прямая" class="pol-check"> <span>Прямая</span></label>
+                <label class="checkbox-item"><input type="checkbox" value="Обратная" class="pol-check"> <span>Обратная</span></label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="toggle-row">
+                <span>Только в наличии</span>
+                <input type="checkbox" id="filter-instock-only">
+              </label>
+            </div>
+
+            <button type="button" class="btn btn--outline btn--full" id="reset-filters-btn">Сбросить фильтры</button>
+          </aside>
+
+          <!-- Product Grid -->
+          <div class="catalog-main">
+            <div class="active-search-bar" id="active-search-bar" hidden>
+              <span>Поиск по запросу: <strong id="active-search-query"></strong></span>
+              <button type="button" class="link-btn" id="clear-search-btn">Сбросить</button>
+            </div>
+            <div class="product-grid product-grid--3" id="catalog-products"></div>
+            <div class="empty-state" id="catalog-empty" hidden>
+              <h3>По выбранным фильтрам ничего не найдено</h3>
+              <p>Попробуйте сбросить фильтры или оставьте заявку нашему специалисту — мы найдём деталь на складе или под заказ.</p>
+              <div class="empty-state__actions">
+                <button type="button" class="btn btn--outline" id="empty-reset-btn">Сбросить фильтры</button>
+                <button type="button" class="btn btn--primary" data-modal="consult">Подобрать со специалистом</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PRODUCT DETAIL PAGE -->
+    <section class="page-view" id="view-product" aria-labelledby="pd-title">
+      <div class="container">
+        <div class="pd-topbar">
+          <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="#home" data-nav="home">Главная</a>
+            <span>/</span>
+            <a href="#catalog" data-nav="catalog" data-cat="all">Каталог</a>
+            <span>/</span>
+            <a href="#catalog" id="pd-cat-link" data-nav="catalog" data-cat="all">Категория</a>
+            <span>/</span>
+            <span id="pd-crumb-title">Товар</span>
+          </nav>
+          <button type="button" class="link-btn pd-back-btn" id="pd-back-btn">&larr; Назад в каталог</button>
+        </div>
+
+        <div class="pd-layout">
+          <!-- Left: Studio Image -->
+          <div class="pd-media">
+            <img src="./assets/prod-battery.jpg" alt="" id="pd-image">
+          </div>
+
+          <!-- Center: Title, Stock, Price & Actions -->
+          <div class="pd-main">
+            <div class="pd-meta">
+              <span>Производитель: <strong id="pd-brand">Solite</strong></span>
+              <span class="pd-meta__sep">&bull;</span>
+              <span>Артикул: <strong id="pd-sku">115D31R</strong></span>
+            </div>
+
+            <h1 id="pd-title" class="page-title pd-title">Название товара</h1>
+
+            <div class="pd-stock-row">
+              <span class="product-card__stock" id="pd-stock">Есть в наличии</span>
+              <span class="pd-unit">Ед. измерения: шт.</span>
+            </div>
+
+            <p class="pd-short-specs" id="pd-specs"></p>
+
+            <div class="pd-price-box">
+              <div class="pd-price-main">
+                <span class="pd-price" id="pd-price">0 ₽</span>
+                <span class="pd-discount-note" id="pd-discount-note">По карте клуба до −7%</span>
+              </div>
+
+              <div class="pd-buy-row">
+                <div class="qty-box qty-box--lg" aria-label="Количество">
+                  <button type="button" id="pd-qty-dec" aria-label="Уменьшить количество">&minus;</button>
+                  <span id="pd-qty-val">1</span>
+                  <button type="button" id="pd-qty-inc" aria-label="Увеличить количество">+</button>
+                </div>
+                <button type="button" class="btn btn--primary pd-add-btn" id="pd-add-cart">В корзину</button>
+                <button type="button" class="btn btn--outline" id="pd-one-click">Купить в 1 клик</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Pickup & Guarantees Card -->
+          <aside class="card pd-aside" aria-label="Условия получения и оплаты">
+            <h2 class="pd-aside__title">Получение в Москве</h2>
+            <div class="pd-aside__item">
+              <div class="pd-aside__row">
+                <strong>Самовывоз сегодня</strong>
+                <span class="badge badge--emerald">Бесплатно</span>
+              </div>
+              <p>ул. Красных Зорь, д. 21 &bull; 09:00–22:00</p>
+            </div>
+            <div class="pd-aside__item">
+              <strong>Оплата и документы</strong>
+              <p>На кассе при получении или безнал с НДС 5% для юрлиц</p>
+            </div>
+            <div class="pd-aside__item">
+              <strong>Гарантия возврата</strong>
+              <p>14 дней на обмен или возврат при сохранении упаковки</p>
+            </div>
+            <button type="button" class="btn btn--outline-teal btn--full" data-modal="consult">Подобрать аналог</button>
+          </aside>
+        </div>
+
+        <!-- Tabs: Description / Specs / Pickup -->
+        <div class="pd-tabs-wrap">
+          <div class="pd-tabs" role="tablist" aria-label="Информация о товаре">
+            <button type="button" class="pd-tab is-active" role="tab" aria-selected="true" data-pd-tab="desc">Описание</button>
+            <button type="button" class="pd-tab" role="tab" aria-selected="false" data-pd-tab="specs">Характеристики</button>
+            <button type="button" class="pd-tab" role="tab" aria-selected="false" data-pd-tab="pickup">Самовывоз и оплата</button>
+          </div>
+
+          <div class="pd-tab-panel is-active" id="pd-panel-desc" role="tabpanel">
+            <p class="pd-description" id="pd-description"></p>
+          </div>
+
+          <div class="pd-tab-panel" id="pd-panel-specs" role="tabpanel" hidden>
+            <table class="specs-table" id="pd-specs-table"></table>
+          </div>
+
+          <div class="pd-tab-panel" id="pd-panel-pickup" role="tabpanel" hidden>
+            <div class="pd-pickup-details">
+              <p><strong>Пункт самовывоза:</strong> г. Москва, ул. Красных Зорь, д. 21 (ежедневно с 09:00 до 22:00). Минимальный заказ — 50 ₽.</p>
+              <p><strong>Курьерская доставка:</strong> не осуществляется — за счёт этого мы удерживаем честные цены без скрытой наценки на логистику.</p>
+              <p><strong>Скидки по дисконтной карте:</strong> 5% для физических лиц и 7% для юридических лиц при оплате на кассе (карта оформляется в магазине за 50 ₽).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related Products -->
+        <section class="section-block" aria-labelledby="pd-related-heading">
+          <div class="section-head">
+            <h2 id="pd-related-heading" class="section-title">Похожие товары в наличии</h2>
+            <a href="#catalog" class="section-link" id="pd-all-cat-link" data-nav="catalog" data-cat="all">Смотреть все &rarr;</a>
+          </div>
+          <div class="product-grid product-grid--4" id="pd-related"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ABOUT, PICKUP & B2B -->
+    <section class="page-view" id="view-about" aria-labelledby="about-h1">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="#home" data-nav="home">Главная</a>
+          <span>/</span>
+          <span>О компании</span>
+        </nav>
+
+        <div class="editorial-head">
+          <h1 id="about-h1" class="page-title page-title--lg">AUTO-GEO — магазин автозапчастей с 2005 года</h1>
+          <p class="editorial-sub">Поставляем оригинальные запчасти и проверенные аналоги в розницу и для корпоративных парков в Москве</p>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <svg class="icon text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="8" r="7"/>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+            </svg>
+            <strong>20+ лет на рынке</strong>
+            <span>Надёжный поставщик с 2005 года</span>
+          </div>
+          <div class="kpi-card">
+            <svg class="icon text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+            <strong>18 категорий в каталоге</strong>
+            <span>Оригиналы и проверенные аналоги</span>
+          </div>
+          <div class="kpi-card" id="section-discount">
+            <svg class="icon text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            <strong>Скидка 5–7% по карте</strong>
+            <span>5% физлицам и 7% юрлицам на кассе</span>
+          </div>
+          <div class="kpi-card">
+            <svg class="icon text-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="M9 15h6"/>
+              <path d="M9 11h6"/>
+            </svg>
+            <strong>Работа с НДС 5%</strong>
+            <span>Безналичный расчёт для юрлиц</span>
+          </div>
+        </div>
+
+        <!-- Map & B2B / Form Grid -->
+        <div class="about-grid">
+          <div class="card pickup-card" id="section-pickup">
+            <div class="map-box" aria-label="Схема проезда: Москва, ул. Красных Зорь, д. 21">
+              <svg viewBox="0 0 560 280" class="vector-map" role="img" aria-label="Карта пункта самовывоза ул. Красных Зорь, 21">
+                <rect width="560" height="280" fill="#EEF2F3"/>
+                <!-- Parks -->
+                <path d="M0 180 Q90 155 150 220 L120 280 L0 280 Z" fill="#DDEBE4"/>
+                <path d="M400 0 L560 0 L560 110 Q480 95 430 45 Z" fill="#DDEBE4"/>
+                <!-- River bend -->
+                <path d="M-10 85 Q120 130 220 75 T440 130 T570 90" fill="none" stroke="#CFE1E8" stroke-width="24" stroke-linecap="round"/>
+                <!-- Secondary Streets -->
+                <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
+                  <line x1="40" y1="20" x2="210" y2="260"/>
+                  <line x1="120" y1="15" x2="490" y2="250"/>
+                  <line x1="60" y1="220" x2="520" y2="45"/>
+                  <line x1="330" y1="10" x2="365" y2="270"/>
+                  <line x1="20" y1="145" x2="540" y2="165"/>
+                </g>
+                <!-- Main Arterial -->
+                <path d="M10 190 Q240 135 550 185" fill="none" stroke="#F8D89C" stroke-width="8" stroke-linecap="round"/>
+                <!-- Pin Shadow & Marker -->
+                <ellipse cx="290" cy="146" rx="14" ry="5" fill="rgba(15, 118, 110, 0.22)"/>
+                <path d="M290 98 C276 98 266 108 266 121 C266 135 290 148 290 148 C290 148 314 135 314 121 C314 108 304 98 290 98 Z" fill="#0F766E"/>
+                <circle cx="290" cy="120" r="8" fill="#FFFFFF"/>
+                <!-- Pin Label -->
+                <rect x="306" y="106" width="174" height="30" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+                <text x="318" y="125" fill="#111827" font-family="Inter, sans-serif" font-size="12" font-weight="600">ул. Красных Зорь, д. 21</text>
+              </svg>
+            </div>
+
+            <div class="pickup-info">
+              <div class="pickup-status">
+                <span class="badge badge--emerald">Открыто</span>
+                <span>Ежедневно 09:00–22:00</span>
+              </div>
+              <p class="pickup-lead">Бесплатный самовывоз от 50 ₽ (курьерская доставка не осуществляется — честная цена без наценок).</p>
+              <ul class="contact-list">
+                <li>
+                  <svg class="icon icon--sm text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  <a href="tel:+74951650552">+7 (495) 165-05-52</a>
+                </li>
+                <li>
+                  <svg class="icon icon--sm text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                  <a href="mailto:sales@auto-geo.ru">sales@auto-geo.ru</a>
+                </li>
+              </ul>
+              <a href="https://yandex.ru/maps/?text=Москва%2C%20ул.%20Красных%20Зорь%2C%2021" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Построить маршрут</a>
+            </div>
+          </div>
+
+          <div class="about-stack">
+            <div class="card card--padded" id="section-b2b">
+              <h2 class="card-title">Для юридических лиц и опта</h2>
+              <p class="card-text">Безналичный расчёт с НДС 5%, полный пакет закрывающих документов, персональный менеджер и скидка 7% по корпоративной дисконтной карте при получении заказа.</p>
+              <button type="button" class="btn btn--outline-teal" data-modal="b2b">Запросить счёт</button>
+            </div>
+
+            <div class="card card--padded">
+              <h2 class="card-title">Консультация и подбор запчастей</h2>
+              <p class="card-text">Оставьте контакты — специалист проверит наличие на складе и перезвонит в течение 10 минут.</p>
+              <form class="stack-form" id="about-callback-form">
+                <input type="tel" class="input" id="about-phone" placeholder="+7 (___) ___-__-__" required>
+                <input type="text" class="input" id="about-vin" placeholder="Название детали, марка авто или артикул">
+                <button type="submit" class="btn btn--primary">Перезвоните мне</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand brand--footer">
+          <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3L27.2583 9.5V22.5L16 29L4.74167 22.5V9.5L16 3Z" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="4.5" stroke="#0F766E" stroke-width="2.2"/>
+          </svg>
+          <span class="brand__name">AUTO-GEO</span>
+        </div>
+        <p class="footer-muted">ИП Бахшян О.Т.<br>ИНН 772990212737 &bull; ОГРНИП 321623400013848</p>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Разделы</h4>
+        <ul class="footer-links">
+          <li><a href="#home" data-nav="home">Главная</a></li>
+          <li><a href="#catalog" data-nav="catalog" data-cat="all">Каталог товаров</a></li>
+          <li><a href="#catalog" data-nav="catalog" data-cat="batteries">Аккумуляторы</a></li>
+          <li><a href="#about" data-nav="about">О компании</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Покупателям</h4>
+        <ul class="footer-links">
+          <li><a href="#about" data-nav="about" data-focus="pickup">Самовывоз в Москве</a></li>
+          <li><a href="#about" data-nav="about" data-focus="b2b">Юридическим лицам (НДС 5%)</a></li>
+          <li><a href="#about" data-nav="about" data-focus="discount">Дисконтная карта 5–7%</a></li>
+          <li><a href="#about" data-nav="about">Возврат и обмен (14 дней)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Контакты</h4>
+        <ul class="footer-links">
+          <li>Москва, ул. Красных Зорь, д. 21</li>
+          <li><a href="tel:+74951650552">+7 (495) 165-05-52</a></li>
+          <li><a href="mailto:sales@auto-geo.ru">sales@auto-geo.ru</a></li>
+          <li><a href="https://vk.ru/autogeo_ru" target="_blank" rel="noopener noreferrer">ВКонтакте</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>auto-geo.ru &copy; 2005–2026</span>
+      <span>Демо-прототип редизайна</span>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Корзина покупок" hidden>
+    <div class="drawer__head">
+      <h2>Корзина</h2>
+      <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Закрыть корзину">&times;</button>
+    </div>
+
+    <div class="drawer__body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <p>В корзине пока нет товаров.</p>
+        <button type="button" class="btn btn--outline" id="cart-go-catalog">Перейти в каталог</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+
+    <div class="drawer__foot" id="cart-foot" hidden>
+      <div class="discount-box">
+        <label for="discount-select" class="discount-box__label">Дисконтная карта при оплате на кассе:</label>
+        <select id="discount-select" class="input input--sm">
+          <option value="0">Без карты (0%)</option>
+          <option value="0.05">Физлицо (-5%)</option>
+          <option value="0.07">Юрлицо с НДС (-7%)</option>
+        </select>
+      </div>
+
+      <div class="cart-summary">
+        <div class="cart-summary__row"><span>Товары</span><span id="cart-subtotal">0 ₽</span></div>
+        <div class="cart-summary__row text-emerald" id="cart-discount-row" hidden><span>Скидка по карте</span><span id="cart-discount">−0 ₽</span></div>
+        <div class="cart-summary__row cart-summary__total"><span>К оплате</span><span id="cart-total">0 ₽</span></div>
+      </div>
+
+      <form class="cart-checkout" id="cart-checkout-form">
+        <input type="tel" class="input input--sm" id="cart-phone" placeholder="Ваш телефон +7 (___) ___-__-__" required>
+        <button type="submit" class="btn btn--primary btn--full">Оформить самовывоз (ул. Красных Зорь, 21)</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Modal for Callback / VIN / B2B -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+  <div class="modal" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__head">
+      <h3 id="modal-title">Консультация и подбор запчастей</h3>
+      <button type="button" class="icon-btn" id="close-modal-btn" aria-label="Закрыть окно">&times;</button>
+    </div>
+    <p class="modal__desc" id="modal-desc">Укажите телефон и данные автомобиля — специалист перезвонит в течение 10 минут.</p>
+    <form class="stack-form" id="modal-form">
+      <input type="tel" class="input" id="modal-phone" placeholder="+7 (___) ___-__-__" required>
+      <input type="text" class="input" id="modal-details" placeholder="Марка авто, нужная деталь или артикул">
+      <button type="submit" class="btn btn--primary btn--full" id="modal-submit-btn">Отправить заявку</button>
+    </form>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
